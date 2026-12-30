@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NEXUZ LANKA TRADING — Enterprise ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <!-- NEXUZ LANKA TRADING Full-Screen Photorealistic Import & Export Cinematic Intro -->
+  <div id="intro-overlay" class="intro-overlay hidden" role="dialog" aria-label="NEXUZ LANKA TRADING Introduction" title="Click anywhere to skip">
+    <!-- Photorealistic Container Ship Aerial Cinema Motion Layer -->
+    <div class="intro-cinema-bg" aria-hidden="true">
+      <img src="./intro-cargo-bg.jpg" alt="" class="intro-cinema-img" />
+      <div class="intro-cinema-vignette"></div>
+      <div class="intro-cinema-flare"></div>
+    </div>
+
+    <!-- Foreground Brand Stage -->
+    <div class="intro-stage">
+      <div class="intro-pill-tag">ZORVANT GROUP PRESENTS</div>
+      <div class="intro-logo-wrap">
+        <img src="./zorvant-logo.png" alt="ZORVANT — NEXUZ LANKA TRADING" class="intro-logo-img" />
+      </div>
+      <div class="intro-brand-text">
+        <div class="intro-title">NEXUZ LANKA TRADING</div>
+        <div class="intro-tagline">ZORVANT GROUP • INTELLIGENT BUSINESS ERP</div>
+      </div>
+      <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+      <div id="intro-status-label" class="intro-status-label">Loading ZORVANT ERP...</div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button type="button" id="intro-skip-btn" class="btn" style="padding:6px 16px;font-size:12px;background:rgba(45,212,191,0.22);color:#5eead4;border-color:rgba(45,212,191,0.4);">Enter ERP →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-view" class="auth-wrap">
+    <div style="text-align:center;color:var(--text-muted);font-size:14px;">
+      Loading NEXUZ LANKA TRADING ERP...
+    </div>
+  </div>
+
+  <!-- Auth View (Login / Register) -->
+  <div id="auth-view" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="auth-logo-frame">
+        <img src="./zorvant-logo.png" alt="ZORVANT" class="auth-logo" />
+      </div>
+      <h1 class="auth-heading">NEXUZ LANKA TRADING</h1>
+      <p id="auth-subtitle" class="auth-sub">
+        Enterprise Business Management ERP
+      </p>
+
+      <div id="auth-banner"></div>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="auth-name-wrap" class="field hidden">
+          <label for="auth-fullname">Full Name</label>
+          <input id="auth-fullname" type="text" placeholder="e.g. Kasun Perera" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="name@nexuzlanka.lk" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width:100%;padding:11px 16px;">
+          Sign In
+        </button>
+      </form>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center;">
+        <button id="auth-toggle-btn" type="button" class="btn" style="border:none;background:none;color:var(--accent);font-size:13px;">
+          Need an account? Register here
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Approval / DB Setup View -->
+  <div id="status-view" class="auth-wrap hidden">
+    <div class="auth-card" style="max-width:500px;">
+      <h2 id="status-title" style="margin:0 0 8px;font-size:18px;"></h2>
+      <p id="status-body" style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);line-height:1.55;"></p>
+      <pre id="status-detail" class="hidden" style="background:var(--bg-muted);padding:10px;border-radius:10px;font-size:12px;overflow-x:auto;"></pre>
+      <button id="status-signout-btn" type="button" class="btn" style="margin-top:10px;">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Main ERP Shell -->
+  <div id="erp-view" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand hide-collapsed">
+          <div class="sidebar-logo-frame">
+            <img src="./zorvant-logo.png" alt="ZORVANT" class="sidebar-logo" />
+          </div>
+          <span id="sidebar-biz-name" class="sidebar-sub">NEXUZ LANKA TRADING</span>
+        </div>
+        <button id="sidebar-toggle-btn" type="button" class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close" class="icon-sm"></i>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-box hide-collapsed">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div style="min-width:0;">
+            <div id="sidebar-user-name" class="user-name"></div>
+            <div id="sidebar-user-role" class="user-role"></div>
+          </div>
+        </div>
+        <button id="signout-btn" type="button" class="btn btn-danger" style="width:100%;justify-content:flex-start;" title="Sign Out">
+          <i data-lucide="log-out" class="icon-sm"></i>
+          <span class="hide-collapsed">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="icon-btn mobile-only" aria-label="Open menu">
+            <i data-lucide="menu" class="icon-sm"></i>
+          </button>
+          <div id="breadcrumb" class="breadcrumb desktop-only">
+            <span class="crumb-brand">NEXUZ LANKA</span>
+            <span class="crumb-sep">/</span>
+            <span id="crumb-current" class="crumb-current">Dashboard</span>
+          </div>
+          <span id="mobile-biz-name" class="mobile-only mobile-brand">NEXUZ LANKA</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="cmd-trigger-btn" type="button" class="cmd-trigger desktop-only" title="Search modules &amp; records (Ctrl+K)">
+            <i data-lucide="search" class="icon-xs"></i>
+            <span>Search ERP...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button id="fx-pill" type="button" class="pill desktop-only" style="background:var(--bg-muted);border:1px solid var(--border);color:var(--text);cursor:pointer;" title="Latest Exchange Rates (Click to manage)">FX: —</button>
+          <div class="topbar-ship-mini desktop-only" title="NEXUZ LANKA TRADING — Sea Freight Active" aria-hidden="true">
+            <svg viewBox="0 0 110 28" width="110" height="28">
+              <g class="anim-mini-ship">
+                <rect x="26" y="7" width="8" height="6" rx="1" fill="#ef4444"/>
+                <rect x="36" y="7" width="8" height="6" rx="1" fill="#2dd4bf"/>
+                <rect x="46" y="7" width="8" height="6" rx="1" fill="#f59e0b"/>
+                <rect x="18" y="6" width="6" height="7" rx="1" fill="#2e6cf6"/>
+                <path d="M14 13 L60 13 L56 19 L18 19 Z" fill="#1b3b6f"/>
+              </g>
+              <path class="anim-wave-front" d="M-20 21 Q 0 17 20 21 T 60 21 T 100 21 T 140 21 L 140 28 L -20 28 Z" fill="#1fb6d5" opacity="0.75"/>
+            </svg>
+          </div>
+          <button id="top-scan-btn" type="button" class="pill" style="background:var(--z-emerald-soft);border:1px solid var(--z-emerald);color:var(--z-emerald-dark);cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-weight:700;" title="Fast Barcode Scanner (Alt+S)"><i data-lucide="scan-barcode" style="width:14px;height:14px;"></i><span>Scan</span></button>
+          <button id="top-ai-btn" type="button" class="pill" style="background:var(--z-navy);border:1px solid var(--z-navy);color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" title="Ask Claude AI"><i data-lucide="sparkles" style="width:13px;height:13px;"></i><span>Claude AI</span></button>
+          <span id="sync-pill" class="pill pill-online">● Synced</span>
+          <button id="theme-btn" type="button" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+            <i data-lucide="sun-moon" class="icon-sm"></i>
+          </button>
+          <button id="top-settings-btn" type="button" class="icon-btn desktop-only" title="Settings" aria-label="Settings">
+            <i data-lucide="settings" class="icon-sm"></i>
+          </button>
+          <button id="top-profile-btn" type="button" class="profile-pill" title="Account Menu">
+            <span id="top-user-avatar" class="user-avatar" style="width:26px;height:26px;font-size:11px;border-radius:8px;">U</span>
+            <span id="top-user-name" class="desktop-only" style="font-size:12.5px;font-weight:600;">Account</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="page-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <i data-lucide="search" class="icon-sm" style="color:var(--text-muted);"></i>
+        <input id="cmd-input" type="text" placeholder="Type a module, product, customer, PO, or invoice..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation / Details Modal -->
+  <div id="zorvant-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title" style="margin:0;"></h3>
+        <button id="modal-close-btn" type="button" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Branded A4 Print / PDF Sheet -->
+  <div id="nlt-print-area" class="print-only"></div>
+
+  <!-- Floating Compact Tab Sheet (for Forms & Detail Profiles) -->
+  <div id="side-drawer-backdrop" class="side-drawer-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="side-drawer-panel" class="side-drawer-panel">
+      <div class="sheet-drag-handle mobile-only" aria-hidden="true"><span></span></div>
+      <div class="modal-head">
+        <div>
+          <h3 id="side-drawer-title" style="margin:0;"></h3>
+          <div id="side-drawer-sub" style="font-size:12px;color:var(--text-muted);margin-top:2px;"></div>
+        </div>
+        <button id="side-drawer-close" type="button" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="side-drawer-body" class="side-drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- iOS-Style Floating Bottom Tab Bar -->
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Primary Mobile Navigation">
+    <button type="button" data-route="dashboard"><i data-lucide="layout-dashboard" class="bnav-ico"></i><span>Home</span></button>
+    <button type="button" data-route="purchases"><i data-lucide="ship" class="bnav-ico"></i><span>Imports</span></button>
+    <button type="button" data-route="inventory"><i data-lucide="boxes" class="bnav-ico"></i><span>Stock</span></button>
+    <button type="button" data-route="sales"><i data-lucide="receipt" class="bnav-ico"></i><span>Sales</span></button>
+    <button type="button" id="bnav-more-btn"><i data-lucide="layout-grid" class="bnav-ico"></i><span>More</span></button>
+  </nav>
+
+  <!-- Mobile Slide-In Drawer -->
+  <div id="mobile-drawer" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-frame">
+          <img src="./zorvant-logo.png" alt="ZORVANT" class="sidebar-logo" />
+        </div>
+        <button id="drawer-close-btn" type="button" class="icon-btn" aria-label="Close menu">✕</button>
+      </div>
+      <div id="drawer-nav" class="sidebar-nav"></div>
+      <div class="sidebar-footer">
+        <button id="drawer-signout-btn" type="button" class="btn btn-danger" style="width:100%;">
+          <i data-lucide="log-out" class="icon-sm"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="./phase2.js"></script>
+  <script src="./phase3.js"></script>
+  <script src="./phase4.js"></script>
+  <script src="./phase5.js"></script>
+  <script src="./phase6.js"></script>
+  <script src="./phase7.js"></script>
+  <script src="./phase8.js"></script>
+  <script src="./phase9_realtime.js"></script>
+  <script src="./yiwu.js"></script>
+  <script src="./ai.js"></script>
+  <script src="./barcode.js"></script>
+  <script src="./motion_scenes.js"></script>
+</body>
+</html>
